@@ -1,0 +1,28 @@
+{%- if not defined('train_gqa') -%}
+    {%- set train_gqa = false -%}
+{%- endif -%}
+{%- set system_messages = [] -%}
+{%- for message in messages -%}
+    {%- if message['role'] == 'system' or message['role'] == 'developer' -%}
+        {%- set system_messages = system_messages.append(message['content']) -%}
+    {%- endif -%}
+{%- endfor -%}
+{%- if system_messages | length > 0 -%}
+    {{- '<|im_start|>system\n' + system_messages | join('\n') + '<|im_end|>\n' -}}
+{%- endif -%}
+{%- for message in messages -%}
+    {%- if message['role'] == 'user' -%}
+        {{- '<|im_start|>user\n' + message['content'] + '<|im_end|>\n' -}}
+    {%- elif message['role'] == 'assistant' -%}
+        {{- '<|im_start|>assistant\n' + message['content'] + '<|im_end|>\n' -}}
+    {%- elif message['role'] == 'tool' or message['role'] == 'system' or message['role'] == 'developer' -%}
+        {# Safely render mid-turn system or tool messages as user blocks to avoid crashing llama.cpp #}
+        {%- if not loop.first and (message['role'] == 'system' or message['role'] == 'developer') -%}
+            {{- '<|im_start|>user\n[System Message]: ' + message['content'] + '<|im_end|>\n' -}}
+        {%- endif -%}
+    {%- endif -%}
+{%- endfor -%}
+{%- if add_generation_prompt -%}
+    {{- '<|im_start|>assistant\n' -}}
+{%- endif -%}
+

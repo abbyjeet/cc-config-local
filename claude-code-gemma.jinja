@@ -1,0 +1,21 @@
+{{ bos_token }}
+{%- for message in messages %}
+{%- if message.role == "system" %}
+{{ '<|turn|>system\n' + message.content + '<|turn|>\n' }}
+{%- elif message.role == "user" %}
+{{ '<|turn|>user\n' + message.content + '<|turn|>\n' }}
+{%- elif message.role == "assistant" %}
+{{ '<|turn|>model\n' }}
+{%- if message.reasoning_content is defined %}
+{{ '<think>\n' + message.reasoning_content + '\n</think>\n' }}
+{%- endif %}
+{{ message.content }}
+{{ '<|turn|>\n' }}
+{%- elif message.role == "tool" %}
+{{ '<|turn|>user\n' + message.content + '\n<|turn|>\n' }}
+{%- endif %}
+{%- endfor %}
+{%- if add_generation_prompt %}
+{{ '<|turn|>model\n' }}
+{%- endif %}
+

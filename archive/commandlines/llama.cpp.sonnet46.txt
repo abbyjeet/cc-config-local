@@ -1,0 +1,14 @@
+llama-server \
+  --model ~/.lmstudio/models/empero-ai/Qwen3.8-9B-Distill-GGUF/Qwen3.8-9B-Q4_K_M.gguf \
+  --alias "claude-sonnet-4-6" \
+  --ctx-size 65536 \
+  --n-gpu-layers 33 \
+  --threads 6 \
+  --batch-size 4096 \
+  --ubatch-size 1024 \
+  --temp 0.8 \
+  --top-k 40 \
+  --top-p 0.95 \
+  --min-p 0.05 \
+  --repeat-penalty 1.1 \
+  --flash-attn on

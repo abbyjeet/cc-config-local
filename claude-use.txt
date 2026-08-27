@@ -1,0 +1,12 @@
+ https://www.reddit.com/r/ClaudeAI/comments/1uw4yus/how_do_you_use_claude_for_coding_an_entire/
+ I use 4 steps, before I created my own commands, this and that, now just using these 4 prompts get me to completely working app totally aligned with what I wanted to do
+
+    1. Planning - /goal create a plan - do a deep research and create a plan stoed in planning folder as md files
+
+    2. Development preparation - /goal analyze the planning files in /planning folder and prepare a detailed implementation plan, surface any inputs you need from me incuding environmnet variables etc. and store it in planning/epics folder
+
+    3. Development /goal - develop as per the detailed development plan planning/epics folder , utilize opus
+    for most high and medium development task, and all verification, and sonnet or haiku for simple low complexity tasks, the goal is complete only when all scope is developed and verfiied using API testing, and Chrome plugin browser testing including mobile, tablet and desktop views
+
+    4. Guide me to test /goal prepare a manual testing plan for me to verify all implemented work, take me step by step and implement my feedback as we go, goal is complete once we cover all sections planned to be manually tested
+

@@ -1,0 +1,14 @@
+llama-server \
+  --model ~/.lmstudio/models/tvall43/Qwen3.6-14B-A3B-FableVibes-GGUF/Qwen3.6-14B-A3B-FableVibes-Q4_K_M.gguf \
+  --alias "claude-fable-5" \
+  --ctx-size 120064 \
+  --n-gpu-layers 40 \
+  --threads 6 \
+  --batch-size 4096 \
+  --ubatch-size 1024 \
+  --temp 0.1 \
+  --top-k 40 \
+  --top-p 0.95 \
+  --min-p 0.05 \
+  --repeat-penalty 1.1 \
+  --flash-attn on

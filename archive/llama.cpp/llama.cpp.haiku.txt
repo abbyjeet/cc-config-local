@@ -1,0 +1,12 @@
+llama-server \
+  --model ~/.lmstudio/models/ggml-org/gemma-4-E2B-it-GGUF/gemma-4-E2B-it-Q4_0.gguf \
+  --port 8082
+  --ctx-size 16384 \
+  --n-gpu-layers 36 \
+  --threads 4 \
+  --batch-size 1024 \
+  --ubatch-size 512 \
+  --temp 1.0 \
+  --top-k 64 \
+  --top-p 0.95 \
+  --flash-attn on  

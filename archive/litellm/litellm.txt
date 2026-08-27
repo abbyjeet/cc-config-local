@@ -1,0 +1,30 @@
+uv venv
+. .venv/bin/activate
+
+uv pip install litellm
+
+litellm --config config.yaml --port 4000
+
+
+config.yaml
+============
+model_list:
+  # Map the new official Sonnet 5 ID to your local Qwen 3.8 model
+  - model_name: claude-sonnet-5
+    litellm_params:
+      api_base: "http://localhost:8000/v1"
+      model: "openai/qwen3.8-9b"
+
+  # Map the new official Opus 5 ID to your local Qwen 3.8 model
+  - model_name: claude-opus-5
+    litellm_params:
+      api_base: "http://localhost:8000/v1"
+      model: "openai/qwen3.8-9b"
+
+  # Map the default Haiku routing tier to your Gemma 4 model
+  - model_name: claude-haiku-4-5
+    litellm_params:
+      api_base: "http://localhost:8001/v1"
+      model: "openai/gemma-4-e2b"
+
+

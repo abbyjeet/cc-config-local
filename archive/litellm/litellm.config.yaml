@@ -1,0 +1,13 @@
+model_list:
+  - model_name: claude-sonnet-5
+    litellm_params:
+      api_base: "http://localhost:8081/v1"
+      model: "openai/qwen3.8-9b-distill"
+  - model_name: claude-opus-5
+    litellm_params:
+      api_base: "http://localhost:8081/v1"
+      model: "openai/qwen3.8-9b-distill"
+  - model_name: claude-haiku-4-5
+    litellm_params:
+      api_base: "http://localhost:8082/v1"
+      model: "openai/gemma-4-e2b-it"

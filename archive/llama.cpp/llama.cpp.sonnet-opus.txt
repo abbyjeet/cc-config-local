@@ -1,0 +1,13 @@
+llama-server \
+  --model ~/.lmstudio/models/empero-ai/Qwen3.8-9B-Distill-GGUF/Qwen3.8-9B-Q4_K_M.gguf \
+  --port 8081
+  --ctx-size 24576 \
+  --n-gpu-layers 49 \
+  --threads 6 \
+  --batch-size 1024 \
+  --ubatch-size 512 \
+  --temp 1.0 \
+  --top-p 0.95 \
+  --min-p 0.05 \
+  --flash-attn on
+

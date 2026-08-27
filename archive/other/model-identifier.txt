@@ -1,0 +1,112 @@
+In LM Studio, Load model -> Alt + click on right arrow next to model - Qwen3.8 9B | Qwen3.6 14B A3B FableVibes. 
+Replace model identifier with "claude-sonnet-4-6" or "claude-fable-5"
+
+unsloth token: sk-unsloth-038a1cabe84f922fc3acf9573228f4c0
+
+I get 450-500 tokens per second on RTX 3080 16GB VRAM + i9 32GB RAM 
+
+
+    "claudeCode.environmentVariables": [
+        {
+            "name": "ANTHROPIC_BASE_URL",
+            "value": "http://127.0.0.1:9223"
+        },        
+        {
+            "name": "ANTHROPIC_AUTH_TOKEN",
+            "value": "llama.cpp"
+        },        
+        {
+            "name": "ANTHROPIC_MODEL",
+            "value": "claude-sonnet-5"
+        },
+        {
+            "name": "ANTHROPIC_DEFAULT_SONNET_MODEL",
+            "value": "claude-sonnet-5"
+        },
+        {
+            "name": "ANTHROPIC_DEFAULT_OPUS_MODEL",
+            "value": "claude-opus-5"
+        },
+        {
+            "name": "ANTHROPIC_DEFAULT_HAIKU_MODEL",
+            "value": "claude-haiku-4-5"
+        },
+        {
+            "name": "CLAUDE_CODE_AUTO_COMPACT_WINDOW",
+            "value": "65536"
+        },
+        {
+            "name": "CLAUDE_CODE_MAX_CONTEXT_TOKENS",
+            "value": "65536"
+        },
+        {
+            "name": "CLAUDE_CODE_MAX_OUTPUT_TOKENS",
+            "value": "8192"
+        },
+        {
+            "name": "CLAUDE_AUTOCOMPACT_PCT_OVERRIDE",
+            "value": "80"
+        },
+        {
+            "name": "CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC",
+            "value": "1"
+        },
+        {
+            "name": "CLAUDE_CODE_DISABLE_EXPERIMENTAL_BETAS",
+            "value": "1"
+        },
+        {
+            "name": "API_TIMEOUT_MS",
+            "value": "3000000"
+        },
+        {
+            "name": "CLAUDE_BASH_NO_LOGIN",
+            "value": "1"
+        }
+    ],
+    
+
+    
+Running Claude Code with Local models:
+======================================
+1. The "Attribution Header" Cache Bug
+By default, Claude Code prepends a tracking header (x-anthropic-billing-header) to every request. Because this header changes on every single turn, it completely invalidates your local KV cache.
+
+The Result: Instead of a 2-second fast follow-up, your local model has to re-read your entire project context on every single prompt, turning minor edits into 30-to-60-second painful freezes.
+
+The Fix: You must explicitly disable this in your environment or ~/.claude/settings.json file:
+
+export CLAUDE_CODE_ATTRIBUTION_HEADER=0
+
+------
+
+2. The Tool-Saturating System Prompt
+Claude Code is an agentic framework. When it launches, it injects over 200 system tool definitions (for searching files, editing lines, running terminal commands, etc.) into the prompt.
+
+The Result: Frontier cloud models handle this effortlessly. However, a local model under 30B parameters will get severely confused, mix up tool schemas, hallucinate JSON parameters, or choke entirely.
+
+The Fix: You have to manually pass flags like --strict-mcp-config and --tools to forcefully strip down the system prompt so small models can process it.
+
+------
+
+3. Background "Housekeeping" Crashes
+Claude Code is hardcoded to fire silent background tasks (like analytics, summarizing history, or file cleanup) using its lightweight cloud models (like Claude Haiku).
+
+The Result: 
+When you point Claude Code at a local server via ANTHROPIC_BASE_URL, it tries to send these background tasks to your local model using cloud naming conventions. Your local server won't recognize the model name, resulting in 404 Bad Request errors, hangs, or random crashes.
+
+The Fix: You have to set every single model tier environment variable (default, thinking, fast) to map directly to your one specific local model name.
+
+export ANTHROPIC_BASE_URL="http://localhost:11434/v1"
+export ANTHROPIC_AUTH_TOKEN="not-needed"
+
+# Map Qwen 3.8 9B to the core execution tiers
+export ANTHROPIC_DEFAULT_SONNET_MODEL="qwen3.8:9b"
+export ANTHROPIC_DEFAULT_OPUS_MODEL="qwen3.8:9b"
+
+# Use a lightweight router for small tasks
+export ANTHROPIC_DEFAULT_HAIKU_MODEL="gemma4:2b"
+
+
+# Run multiple models in parallel using ini file
+llama-server --models-preset llama-models.ini
